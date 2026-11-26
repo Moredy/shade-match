@@ -1,0 +1,181 @@
+/* Mesma largura maxima dos botoes de compra da maioria dos temas (ex.: Dawn usa 44rem). */
+.sm-widget { margin: 12px 0; max-width: 44rem; }
+/* Temas que centralizam o produto quando nao ha foto. */
+.product--no-media .sm-widget,
+.product__info-container--centered .sm-widget { margin-left: auto; margin-right: auto; }
+.sm-open {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; min-height: 45px; padding: 10px 20px;
+  background: var(--sm-bg, #fff); color: var(--sm-fg, #111);
+  border: 1px solid var(--sm-border, #111); border-radius: 4px;
+  font: inherit; font-size: .95em; letter-spacing: .04em;
+  cursor: pointer; transition: background-color .15s ease, box-shadow .15s ease;
+}
+.sm-open--button:hover { box-shadow: inset 0 0 0 1px var(--sm-border, #111); }
+.sm-open[aria-busy="true"] { opacity: .6; cursor: progress; }
+
+/* ---------- estilo link discreto ---------- */
+.sm-widget--link { margin: 8px 0; max-width: none; }
+.sm-align--left { text-align: left; }
+.sm-align--center { text-align: center; }
+.sm-align--right { text-align: right; }
+.sm-open--link {
+  display: inline-flex; width: auto; min-height: 0; padding: 2px 0; gap: .35em;
+  background: none; border: 0; border-radius: 0; color: inherit;
+  font: inherit; font-weight: 600; font-size: 1em; letter-spacing: normal;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em;
+  cursor: pointer; white-space: nowrap;
+}
+.sm-open--link .sm-arrow { text-decoration: none; display: inline-block; transition: transform .15s ease; }
+.sm-open--link:hover .sm-arrow { transform: translateX(3px); }
+.sm-open--link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* Link levado para a linha do nome da opcao ("Tom"), alinhado a direita. */
+.sm-legend-row {
+  display: flex !important; align-items: baseline; justify-content: flex-start;
+  width: 100%; float: none;
+}
+.sm-legend-row .sm-open--link { margin-left: auto; padding-left: 12px; font-size: .95em; }
+.sm-legend-value { font-weight: 600; white-space: pre; }
+
+/* ---------- modo "so bolinhas": transforma as opcoes do tema em amostras ---------- */
+.sm-vh {
+  position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important;
+  margin: -1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; border: 0 !important;
+}
+.sm-swatch-mode {
+  position: relative; display: inline-flex !important; align-items: center; justify-content: center;
+  width: 44px !important; height: 44px !important; min-width: 0 !important; padding: 0 !important;
+  margin: 0 8px 8px 0 !important; border-radius: 50% !important;
+  background: transparent !important; color: inherit !important;
+  border: 1px solid rgba(127, 127, 127, .3) !important; box-shadow: none !important;
+  text-decoration: none !important; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease;
+}
+.sm-swatch-mode::before, .sm-swatch-mode::after { display: none !important; }
+.sm-swatch-mode .sm-vdot {
+  width: 34px; height: 34px; margin: 0; vertical-align: middle;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08);
+}
+.sm-swatch-mode:hover { border-color: rgba(127, 127, 127, .7) !important; }
+.sm-swatch-mode.sm-is-selected { border-color: currentColor !important; box-shadow: 0 0 0 1px currentColor !important; }
+input:focus-visible + .sm-swatch-mode { outline: 2px solid currentColor; outline-offset: 2px; }
+input:disabled + .sm-swatch-mode, input.disabled + .sm-swatch-mode { opacity: .35; }
+/* Bolinha de cor injetada no seletor de variantes do tema. */
+.sm-vdot {
+  display: inline-block; flex: none; width: .95em; height: .95em; margin-right: .45em;
+  border-radius: 50%; vertical-align: -.12em;
+  box-shadow: 0 0 0 1px rgba(127, 127, 127, .45);
+}
+.sm-helper { margin: 6px 0 0; font-size: .85em; opacity: .75; text-align: center; }
+.sm-setup-warning {
+  margin: 8px 0 0; padding: 8px 10px; font-size: .85em;
+  background: #fff4e5; color: #8a4b00; border: 1px solid #ffd59a; border-radius: 6px;
+}
+
+/* ---------- modal ---------- */
+/* As variaveis --sm-* sao preenchidas em tempo de execucao com o estilo do tema
+ * (botao de compra da loja e cores da pagina). Os valores apos a virgula sao a reserva. */
+.sm-modal {
+  position: fixed; inset: 0; z-index: 2147483000;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, .6); padding: 16px;
+  font-family: var(--sm-font, inherit);
+}
+.sm-dialog {
+  position: relative; width: 100%; max-width: 440px; max-height: 100%;
+  overflow-y: auto; background: var(--sm-d-bg, #fff); color: var(--sm-d-fg, #1a1a1a);
+  border-radius: min(var(--sm-p-radius, 14px), 18px);
+  padding: 20px 18px 18px; box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+}
+.sm-close {
+  position: absolute; top: 8px; right: 8px; width: 36px; height: 36px;
+  border: 0; background: transparent; font-size: 26px; line-height: 1; cursor: pointer;
+  color: inherit; opacity: .65;
+}
+.sm-close:hover { opacity: 1; }
+.sm-title { margin: 0 32px 4px 0; font-size: 1.15em; font-weight: 700; }
+.sm-sub { margin: 0 0 14px; font-size: .88em; opacity: .72; }
+
+/* Palco com proporcao fixa (3:4) desde a abertura: o modal nao muda de tamanho
+ * quando a camera liga. A largura e limitada pela altura da tela para caber inteiro. */
+.sm-stage {
+  position: relative; overflow: hidden; background: #1b1b1b; border-radius: 10px;
+  aspect-ratio: 3 / 4; width: min(100%, calc(56vh * .75)); margin: 0 auto;
+}
+@supports (height: 1dvh) { .sm-stage { width: min(100%, calc(56dvh * .75)); } }
+.sm-stage video, .sm-stage canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.sm-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sm-mirror { transform: scaleX(-1); }
+.sm-stage-loading {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; padding: 16px; text-align: center; font-size: .9em; color: #fff; background: rgba(0, 0, 0, .55);
+  animation: sm-fade .2s ease;
+}
+.sm-spinner--light { margin: 0; border-color: rgba(255, 255, 255, .3); border-top-color: #fff; }
+
+.sm-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.sm-btn {
+  display: block; width: 100%; min-height: 44px; padding: 11px 16px;
+  border-radius: var(--sm-p-radius, 8px); border: var(--sm-p-border, 1px solid #111);
+  background: var(--sm-p-bg, #111); color: var(--sm-p-fg, #fff);
+  font: inherit; font-weight: var(--sm-p-weight, 600); letter-spacing: var(--sm-p-spacing, normal);
+  text-transform: var(--sm-p-transform, none);
+  cursor: pointer; text-align: center; text-decoration: none;
+}
+.sm-btn:hover:not([disabled]) { filter: brightness(.92); }
+.sm-btn[disabled] { opacity: .45; cursor: not-allowed; }
+.sm-link { background: none; border: 0; padding: 6px; font: inherit; font-size: .88em; color: inherit; opacity: .75; text-decoration: underline; cursor: pointer; }
+.sm-link:hover { opacity: 1; }
+
+.sm-privacy { margin: 10px 0 0; font-size: .75em; opacity: .6; text-align: center; }
+.sm-msg { padding: 12px; border-radius: 8px; font-size: .9em; margin-top: 12px; }
+.sm-msg--error { background: #fdecec; color: #8a1f1f; }
+.sm-msg--warn { background: #fff4e5; color: #8a4b00; }
+
+.sm-spinner {
+  width: 34px; height: 34px; margin: 0 auto 12px; border-radius: 50%;
+  border: 3px solid #ddd; border-top-color: #111; animation: sm-spin .8s linear infinite;
+}
+@keyframes sm-spin { to { transform: rotate(360deg); } }
+@keyframes sm-fade { from { opacity: 0; } }
+@keyframes sm-rise { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+.sm-modal { animation: sm-fade .18s ease; }
+.sm-dialog { animation: sm-rise .22s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .sm-modal, .sm-dialog, .sm-stage-loading { animation: none; }
+}
+
+/* Enquanto o app carrega depois do clique: mini spinner no link/botao. */
+.sm-open[aria-busy="true"]::after {
+  content: ""; width: .85em; height: .85em; margin-left: .4em; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent; animation: sm-spin .7s linear infinite;
+}
+
+/* ---------- toast: "Tom X foi selecionado para voce" ---------- */
+.sm-toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 2147483000;
+  display: flex; align-items: center; gap: 12px;
+  width: max-content; max-width: calc(100% - 32px); padding: 12px 10px 12px 14px;
+  background: var(--sm-p-bg, #1a1a1a); color: var(--sm-p-fg, #fff);
+  border-radius: min(var(--sm-p-radius, 10px), 16px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+  font-family: var(--sm-font, inherit); font-size: .92em; line-height: 1.35;
+  transform: translateX(-50%); animation: sm-toast-in .25s ease;
+}
+.sm-toast--out { opacity: 0; transform: translate(-50%, 8px); transition: opacity .2s ease, transform .2s ease; }
+.sm-toast-dot { flex: none; width: 26px; height: 26px; border-radius: 50%; box-shadow: 0 0 0 2px var(--sm-p-fg, #fff); }
+.sm-toast-text small { display: block; margin-top: 3px; font-size: .85em; opacity: .75; }
+.sm-toast-close {
+  flex: none; width: 30px; height: 30px; padding: 0; border: 0; background: none;
+  color: inherit; font-size: 20px; line-height: 1; opacity: .7; cursor: pointer;
+}
+.sm-toast-close:hover { opacity: 1; }
+@keyframes sm-toast-in { from { opacity: 0; transform: translate(-50%, 12px); } }
+@media (prefers-reduced-motion: reduce) { .sm-toast, .sm-toast--out { animation: none; transition: none; } }
+
+@media (max-width: 480px) {
+  .sm-modal { padding: 0; align-items: stretch; }
+  .sm-dialog { max-width: none; border-radius: 0; min-height: 100%; }
+}
